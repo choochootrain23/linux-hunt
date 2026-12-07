@@ -1,0 +1,29 @@
+type=USER_AUTH msg=audit(1796634000.000:1000): pid=1490 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=203.0.113.50 addr=203.0.113.50 terminal=ssh res=success'
+type=USER_LOGIN msg=audit(1796634000.211:1001): pid=1490 uid=0 auid=1001 ses=4 subj=unconfined msg='op=login acct="alice" exe="/usr/sbin/sshd" hostname=203.0.113.50 addr=203.0.113.50 terminal=ssh res=success'
+type=SYSCALL msg=audit(1796634000.422:1002): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1495 pid=1501 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=4 comm="bash" exe="/usr/bin/bash" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634000.422:1002): argc=1 a0="-bash"
+type=CWD msg=audit(1796634000.422:1002): cwd="/home/alice"
+type=PATH msg=audit(1796634000.422:1002): item=0 name="/usr/bin/bash" inode=400007 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634000.422:1002): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400014 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634000.422:1002): proctitle="-bash"
+type=EOE msg=audit(1796634000.422:1002):
+type=SYSCALL msg=audit(1796634000.633:1003): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1501 pid=1620 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=4 comm="ln" exe="/usr/bin/ln" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634000.633:1003): argc=4 a0="ln" a1="-sf" a2="/dev/null" a3="/home/alice/.bash_history"
+type=CWD msg=audit(1796634000.633:1003): cwd="/home/alice"
+type=PATH msg=audit(1796634000.633:1003): item=0 name="/usr/bin/ln" inode=400021 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634000.633:1003): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400028 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634000.633:1003): proctitle=6C6E002D7366002F6465762F6E756C6C002F686F6D652F616C6963652F2E626173685F686973746F7279
+type=EOE msg=audit(1796634000.633:1003):
+type=SYSCALL msg=audit(1796634000.844:1004): arch=c000003e syscall=263 success=yes exit=0 a0=ffffff9c a1=5612a3b4c010 a2=0 a3=0 items=2 ppid=1501 pid=1620 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=4 comm="ln" exe="/usr/bin/ln" subj=unconfined key="delete"
+type=CWD msg=audit(1796634000.844:1004): cwd="/home/alice"
+type=PATH msg=audit(1796634000.844:1004): item=0 name="/home/alice/" inode=400035 dev=08:02 mode=040700 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634000.844:1004): item=1 name="/home/alice/.bash_history" inode=400042 dev=08:02 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=DELETE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634000.844:1004): proctitle=6C6E002D7366002F6465762F6E756C6C002F686F6D652F616C6963652F2E626173685F686973746F7279
+type=EOE msg=audit(1796634000.844:1004):
+type=SYSCALL msg=audit(1796634001.055:1005): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1501 pid=1621 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=4 comm="shred" exe="/usr/bin/shred" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634001.055:1005): argc=3 a0="shred" a1="-u" a2="/home/alice/.zsh_history"
+type=CWD msg=audit(1796634001.055:1005): cwd="/home/alice"
+type=PATH msg=audit(1796634001.055:1005): item=0 name="/usr/bin/shred" inode=400049 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634001.055:1005): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400056 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634001.055:1005): proctitle=7368726564002D75002F686F6D652F616C6963652F2E7A73685F686973746F7279
+type=EOE msg=audit(1796634001.055:1005):

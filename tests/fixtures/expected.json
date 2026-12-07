@@ -1,0 +1,133 @@
+{
+  "intrusion": [
+    {
+      "rule": "LH-005",
+      "serial": 1001
+    },
+    {
+      "rule": "LH-004",
+      "serial": 1005
+    },
+    {
+      "rule": "LH-004",
+      "serial": 1006
+    },
+    {
+      "rule": "LH-007",
+      "serial": 1015
+    },
+    {
+      "rule": "LH-002",
+      "serial": 1016
+    },
+    {
+      "rule": "LH-006",
+      "serial": 1020
+    },
+    {
+      "rule": "LH-001",
+      "serial": 1021
+    },
+    {
+      "rule": "LH-008",
+      "serial": 1024
+    },
+    {
+      "rule": "LH-003",
+      "serial": 1025
+    },
+    {
+      "rule": "LH-003",
+      "serial": 1026
+    }
+  ],
+  "baseline": [],
+  "attack_LH-001": [
+    {
+      "rule": "LH-001",
+      "serial": 1004
+    },
+    {
+      "rule": "LH-001",
+      "serial": 1005
+    }
+  ],
+  "attack_LH-002": [
+    {
+      "rule": "LH-002",
+      "serial": 1005
+    },
+    {
+      "rule": "LH-002",
+      "serial": 1006
+    }
+  ],
+  "attack_LH-003": [
+    {
+      "rule": "LH-003",
+      "serial": 1003
+    },
+    {
+      "rule": "LH-003",
+      "serial": 1004
+    },
+    {
+      "rule": "LH-003",
+      "serial": 1005
+    }
+  ],
+  "attack_LH-004": [
+    {
+      "rule": "LH-004",
+      "serial": 1003
+    },
+    {
+      "rule": "LH-004",
+      "serial": 1004
+    },
+    {
+      "rule": "LH-004",
+      "serial": 1007
+    }
+  ],
+  "attack_LH-005": [
+    {
+      "rule": "LH-005",
+      "serial": 1003
+    },
+    {
+      "rule": "LH-005",
+      "serial": 1004
+    }
+  ],
+  "attack_LH-006": [
+    {
+      "rule": "LH-006",
+      "serial": 1003
+    }
+  ],
+  "attack_LH-007": [
+    {
+      "rule": "LH-007",
+      "serial": 1005
+    },
+    {
+      "rule": "LH-007",
+      "serial": 1007
+    }
+  ],
+  "attack_LH-008": [
+    {
+      "rule": "LH-008",
+      "serial": 1006
+    },
+    {
+      "rule": "LH-008",
+      "serial": 1008
+    },
+    {
+      "rule": "LH-008",
+      "serial": 1010
+    }
+  ]
+}

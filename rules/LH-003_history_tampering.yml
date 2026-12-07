@@ -1,0 +1,22 @@
+id: LH-003
+title: Shell history deleted or emptied
+attack: [T1070.003]
+level: medium
+description: >
+  Attackers delete or empty shell history files to hide the commands they
+  ran. BLIND SPOT: "history -c" and "unset HISTFILE" are bash built-ins.
+  They never call execve, so auditd never sees them. This rule only catches
+  actions that touch the history file itself, such as rm, shred, truncate,
+  or linking it to /dev/null.
+falsepositives:
+  - Users clearing their own history for privacy
+  - Cleanup scripts when an account is removed
+detection:
+  selection_command:
+    syscall: [execve, execveat]
+    exe|endswith: [/rm, /shred, /truncate, /ln, /unlink]
+    cmdline|re: '\.(bash|zsh|ash|sh)_history'
+  selection_syscall:
+    syscall: [unlink, unlinkat, truncate, ftruncate, rename, renameat, renameat2]
+    paths|re: '/\.(bash|zsh|ash|sh)_history$'
+  condition: selection_command or selection_syscall

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-hunt"
+version = "0.1.0"
+description = "Detect and trace attacker activity in Linux auditd logs"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+linux-hunt = "linux_hunt.cli:main"
+
+[tool.setuptools]
+packages = ["linux_hunt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

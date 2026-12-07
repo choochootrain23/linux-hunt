@@ -1,0 +1,27 @@
+id: LH-004
+title: Reverse shell
+attack: [T1059.004]
+level: critical
+description: >
+  A shell connects out to the network and hands its input and output to a
+  remote attacker. Two signals: (1) the command line looks like a known
+  reverse shell one-liner, and (2) more robust: a shell binary itself
+  calls connect() to an IP address. Shells almost never open network
+  connections, so this behaviour signal still works when the command is
+  obfuscated.
+falsepositives:
+  - Scripts that use bash's /dev/tcp for health checks (rare, and worth reviewing)
+detection:
+  selection_cmdline:
+    syscall: [execve, execveat]
+    cmdline|re:
+      - '/dev/(tcp|udp)/'
+      - '\bnc(at)?\b.*\s-(e|c)\s'
+      - '\bsocat\b.*\bexec:'
+      - 'pty\.spawn\('
+      - '\bmkfifo\b.*\bnc\b'
+  selection_shell_connect:
+    syscall: connect
+    exe|endswith: [/bash, /sh, /dash, /zsh, /ksh]
+    family: [inet, inet6]
+  condition: selection_cmdline or selection_shell_connect

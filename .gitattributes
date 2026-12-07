@@ -1,0 +1,2 @@
+# Shell scripts and logs must keep LF line endings (bash in the VM breaks on CRLF).
+* text=auto eol=lf

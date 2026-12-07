@@ -1,0 +1,34 @@
+id: LH-007
+title: /etc/shadow read by an unusual program
+attack: [T1003.008]
+level: high
+description: >
+  /etc/shadow holds password hashes. Only login and password tools need to
+  read it. Anything else reading it (cat, cp, python, tar) suggests someone
+  is trying to steal hashes to crack offline. Needs the "-w /etc/shadow -p r"
+  watch in lab/audit.rules.
+falsepositives:
+  - Backup software that copies /etc
+  - A login or PAM tool missing from the filter list
+detection:
+  selection:
+    paths: [/etc/shadow, /etc/gshadow]
+  filter_auth_tools:
+    exe:
+      - /usr/sbin/unix_chkpwd
+      - /usr/bin/passwd
+      - /usr/bin/chage
+      - /usr/sbin/chpasswd
+      - /usr/bin/sudo
+      - /usr/bin/su
+      - /usr/sbin/sshd
+      - /usr/bin/login
+      - /usr/sbin/cron
+      - /usr/bin/gpasswd
+      - /usr/sbin/useradd
+      - /usr/sbin/usermod
+      - /usr/sbin/userdel
+      - /usr/sbin/pwck
+      - /usr/bin/expiry
+      - /usr/bin/dpkg
+  condition: selection and not filter_auth_tools

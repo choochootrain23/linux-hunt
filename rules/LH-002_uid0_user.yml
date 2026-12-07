@@ -1,0 +1,37 @@
+id: LH-002
+title: New account with UID 0 (a second root)
+attack: [T1136.001]
+level: critical
+description: >
+  Any account with UID 0 is root, whatever its name. Attackers add one so
+  they keep root access even if the real root password changes. Two ways
+  are covered: running useradd/usermod with uid 0, and writing to
+  /etc/passwd directly with a program that isn't a normal account tool
+  (for example: echo 'x:x:0:0::/root:/bin/bash' >> /etc/passwd).
+falsepositives:
+  - Almost none. Legitimate second root accounts are a bad practice anyway.
+  - An account tool missing from the filter list writing /etc/passwd
+detection:
+  # Only the exec event. useradd's later file writes carry the same command
+  # line (from PROCTITLE), so without this one action raises three alerts.
+  selection_tool:
+    syscall: [execve, execveat]
+    exe|endswith: [/useradd, /usermod]
+    cmdline|re: '(^|\s)(-u|--uid)(\s+|=)0(\s|$)'
+  selection_passwd_write:
+    paths: /etc/passwd
+    key: identity
+  filter_account_tools:
+    exe:
+      - /usr/sbin/useradd
+      - /usr/sbin/usermod
+      - /usr/sbin/userdel
+      - /usr/sbin/adduser
+      - /usr/sbin/groupadd
+      - /usr/sbin/chpasswd
+      - /usr/bin/passwd
+      - /usr/bin/chfn
+      - /usr/bin/chsh
+      - /usr/sbin/vipw
+      - /usr/bin/dpkg
+  condition: selection_tool or (selection_passwd_write and not filter_account_tools)

@@ -1,0 +1,23 @@
+id: LH-008
+title: Setuid bit set, or sudoers changed outside visudo
+attack: [T1548.001, T1548.003]
+level: high
+description: >
+  Two ways to keep or gain root. (1) Setting the setuid bit on a program
+  (chmod u+s, chmod 4755) makes it run as its owner, so a setuid copy of
+  bash owned by root is a root shell for anyone. The parser turns the chmod
+  argument into an octal "mode" field; a leading 4, 5, 6 or 7 means
+  setuid is set (2 = setgid, 1 = sticky). (2) Writing /etc/sudoers or
+  /etc/sudoers.d/ directly instead of using visudo, which checks the syntax.
+falsepositives:
+  - Package installs that ship setuid programs (filtered by dpkg)
+  - Admins who edit sudoers.d files with configuration management
+detection:
+  selection_setuid:
+    syscall: [chmod, fchmod, fchmodat]
+    mode|re: '^[4-7][0-7]{3}$'
+  selection_sudoers:
+    paths|startswith: /etc/sudoers
+  filter_tools:
+    exe: [/usr/sbin/visudo, /usr/bin/dpkg]
+  condition: (selection_setuid or selection_sudoers) and not filter_tools

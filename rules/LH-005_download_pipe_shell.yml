@@ -1,0 +1,22 @@
+id: LH-005
+title: Download piped straight into a shell
+attack: [T1105, T1059.004]
+level: high
+description: >
+  "curl URL | sh" runs code from the internet without saving or reviewing it.
+  LIMITATION: in an interactive shell, the pipe is set up by bash, so auditd
+  sees two separate execve events (curl and sh) and neither command line
+  contains "|". This rule only fires when the whole pipeline is inside one
+  command line, such as "bash -c 'curl ... | sh'", which is what web exploits
+  and droppers usually run. Catching the interactive case needs a rule that
+  links two events (curl and sh with the same parent process). linux-hunt
+  trace shows that link, but single-event rules can't express it.
+falsepositives:
+  - Installers that are officially distributed this way (rustup, Homebrew)
+detection:
+  selection:
+    syscall: [execve, execveat]
+    cmdline|re:
+      - '\b(curl|wget)\b[^|]*\|\s*(sudo\s+)?(ba|z|da|k)?sh\b'
+      - '\b(ba|z|da)?sh\s+-c\s+["'']?\$\((curl|wget)\b'
+  condition: selection

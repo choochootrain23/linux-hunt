@@ -1,0 +1,30 @@
+id: LH-001
+title: Cron job created or changed
+attack: [T1053.003]
+level: medium
+description: >
+  A file under a cron directory was written to. Attackers add cron jobs so
+  their code runs again after a reboot or after they are kicked out.
+  Depends on the audit watches with "-p wa" in lab/audit.rules, so only
+  writes and attribute changes reach the log, never plain reads.
+falsepositives:
+  - A user running "crontab -e" for a real reason
+  - Configuration management (Ansible, Puppet) deploying cron files
+detection:
+  selection:
+    paths|startswith:
+      - /etc/cron
+      - /etc/crontab
+      - /var/spool/cron/
+  filter_package_manager:
+    exe:
+      - /usr/bin/dpkg
+      - /usr/bin/apt
+      - /usr/bin/apt-get
+      - /usr/bin/unattended-upgrade
+  # cron's run-parts *executes* scripts in /etc/cron.daily etc. Those exec
+  # events also carry the script's path, but running a cron job isn't
+  # creating one.
+  filter_exec:
+    syscall: [execve, execveat]
+  condition: selection and not filter_package_manager and not filter_exec

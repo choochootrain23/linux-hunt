@@ -1,0 +1,17 @@
+id: LH-006
+title: SSH authorized_keys changed
+attack: [T1098.004]
+level: high
+description: >
+  Adding a public key to ~/.ssh/authorized_keys gives an attacker a login
+  that survives password changes and doesn't show up as a failed login.
+  Needs audit watches on each user's ~/.ssh directory (lab/setup.sh adds them).
+falsepositives:
+  - A user or admin adding their own key
+  - cloud-init writing keys on first boot
+detection:
+  selection:
+    paths|endswith: [/.ssh/authorized_keys, /.ssh/authorized_keys2]
+  filter_cloud_init:
+    exe|contains: cloud-init
+  condition: selection and not filter_cloud_init

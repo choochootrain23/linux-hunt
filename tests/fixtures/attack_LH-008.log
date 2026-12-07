@@ -1,0 +1,60 @@
+type=USER_AUTH msg=audit(1796634000.000:1000): pid=1490 uid=0 auid=4294967295 ses=4294967295 subj=unconfined msg='op=PAM:authentication acct="alice" exe="/usr/sbin/sshd" hostname=203.0.113.50 addr=203.0.113.50 terminal=ssh res=success'
+type=USER_LOGIN msg=audit(1796634000.211:1001): pid=1490 uid=0 auid=1001 ses=4 subj=unconfined msg='op=login acct="alice" exe="/usr/sbin/sshd" hostname=203.0.113.50 addr=203.0.113.50 terminal=ssh res=success'
+type=SYSCALL msg=audit(1796634000.422:1002): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1495 pid=1501 auid=1001 uid=1001 gid=1001 euid=1001 suid=1001 fsuid=1001 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=4 comm="bash" exe="/usr/bin/bash" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634000.422:1002): argc=1 a0="-bash"
+type=CWD msg=audit(1796634000.422:1002): cwd="/home/alice"
+type=PATH msg=audit(1796634000.422:1002): item=0 name="/usr/bin/bash" inode=400007 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634000.422:1002): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400014 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634000.422:1002): proctitle="-bash"
+type=EOE msg=audit(1796634000.422:1002):
+type=SYSCALL msg=audit(1796634000.633:1003): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1501 pid=1670 auid=1001 uid=1001 gid=1001 euid=0 suid=0 fsuid=0 egid=1001 sgid=1001 fsgid=1001 tty=pts0 ses=4 comm="sudo" exe="/usr/bin/sudo" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634000.633:1003): argc=2 a0="sudo" a1="-i"
+type=CWD msg=audit(1796634000.633:1003): cwd="/home/alice"
+type=PATH msg=audit(1796634000.633:1003): item=0 name="/usr/bin/sudo" inode=400021 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634000.633:1003): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400028 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634000.633:1003): proctitle=7375646F002D69
+type=EOE msg=audit(1796634000.633:1003):
+type=SYSCALL msg=audit(1796634000.844:1004): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1670 pid=1671 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="bash" exe="/usr/bin/bash" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634000.844:1004): argc=1 a0="-bash"
+type=CWD msg=audit(1796634000.844:1004): cwd="/home/alice"
+type=PATH msg=audit(1796634000.844:1004): item=0 name="/usr/bin/bash" inode=400035 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634000.844:1004): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400042 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634000.844:1004): proctitle="-bash"
+type=EOE msg=audit(1796634000.844:1004):
+type=SYSCALL msg=audit(1796634001.055:1005): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1671 pid=1672 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="tee" exe="/usr/bin/tee" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634001.055:1005): argc=3 a0="tee" a1="-a" a2="/etc/sudoers.d/90-alice"
+type=CWD msg=audit(1796634001.055:1005): cwd="/home/alice"
+type=PATH msg=audit(1796634001.055:1005): item=0 name="/usr/bin/tee" inode=400049 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634001.055:1005): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400056 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634001.055:1005): proctitle=746565002D61002F6574632F7375646F6572732E642F39302D616C696365
+type=EOE msg=audit(1796634001.055:1005):
+type=SYSCALL msg=audit(1796634001.266:1006): arch=c000003e syscall=257 success=yes exit=3 a0=ffffff9c a1=7ffc2a1b3e10 a2=441 a3=1b6 items=2 ppid=1671 pid=1672 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="tee" exe="/usr/bin/tee" subj=unconfined key="sudoers"
+type=CWD msg=audit(1796634001.266:1006): cwd="/home/alice"
+type=PATH msg=audit(1796634001.266:1006): item=0 name="/etc/sudoers.d/" inode=400063 dev=08:02 mode=040755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634001.266:1006): item=1 name="/etc/sudoers.d/90-alice" inode=400070 dev=08:02 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634001.266:1006): proctitle=746565002D61002F6574632F7375646F6572732E642F39302D616C696365
+type=EOE msg=audit(1796634001.266:1006):
+type=SYSCALL msg=audit(1796634001.477:1007): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1671 pid=1673 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="chmod" exe="/usr/bin/chmod" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634001.477:1007): argc=3 a0="chmod" a1="u+s" a2="/usr/bin/python3.12"
+type=CWD msg=audit(1796634001.477:1007): cwd="/home/alice"
+type=PATH msg=audit(1796634001.477:1007): item=0 name="/usr/bin/chmod" inode=400077 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634001.477:1007): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400084 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634001.477:1007): proctitle=63686D6F6400752B73002F7573722F62696E2F707974686F6E332E3132
+type=EOE msg=audit(1796634001.477:1007):
+type=SYSCALL msg=audit(1796634001.688:1008): arch=c000003e syscall=268 success=yes exit=0 a0=ffffff9c a1=55e0c2a3b4c0 a2=9ed a3=0 items=1 ppid=1671 pid=1673 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="chmod" exe="/usr/bin/chmod" subj=unconfined key="perm_mod"
+type=CWD msg=audit(1796634001.688:1008): cwd="/home/alice"
+type=PATH msg=audit(1796634001.688:1008): item=0 name="/usr/bin/python3.12" inode=400091 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634001.688:1008): proctitle=63686D6F6400752B73002F7573722F62696E2F707974686F6E332E3132
+type=EOE msg=audit(1796634001.688:1008):
+type=SYSCALL msg=audit(1796634001.899:1009): arch=c000003e syscall=59 success=yes exit=0 a0=55d4c1b2e0a0 a1=55d4c1b2f2c0 a2=55d4c1b30010 a3=8 items=2 ppid=1671 pid=1674 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="chmod" exe="/usr/bin/chmod" subj=unconfined key="exec"
+type=EXECVE msg=audit(1796634001.899:1009): argc=3 a0="chmod" a1="6755" a2="/tmp/x"
+type=CWD msg=audit(1796634001.899:1009): cwd="/home/alice"
+type=PATH msg=audit(1796634001.899:1009): item=0 name="/usr/bin/chmod" inode=400098 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1796634001.899:1009): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=400105 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634001.899:1009): proctitle=63686D6F640036373535002F746D702F78
+type=EOE msg=audit(1796634001.899:1009):
+type=SYSCALL msg=audit(1796634002.110:1010): arch=c000003e syscall=268 success=yes exit=0 a0=ffffff9c a1=55e0c2a3b4c0 a2=ded a3=0 items=1 ppid=1671 pid=1674 auid=1001 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=4 comm="chmod" exe="/usr/bin/chmod" subj=unconfined key="perm_mod"
+type=CWD msg=audit(1796634002.110:1010): cwd="/home/alice"
+type=PATH msg=audit(1796634002.110:1010): item=0 name="/tmp/x" inode=400112 dev=08:02 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1796634002.110:1010): proctitle=63686D6F640036373535002F746D702F78
+type=EOE msg=audit(1796634002.110:1010):

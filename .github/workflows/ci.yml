@@ -1,0 +1,18 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: linux-hunt rules
+      - run: pytest -q
+      # Fixtures must match the generator: catches hand edits that drift.
+      - run: python lab/synth_fixtures.py && git diff --exit-code tests/fixtures
